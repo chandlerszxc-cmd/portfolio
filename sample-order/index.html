@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- CHANGE FOR EACH SHOP: Facebook and Google read these lines, not config.js -->
+<title>Mumo Home Bakery (sample website)</title>
+<meta name="description" content="Sample order website for a made-up home bakery, by Chandler Noguera.">
+<meta property="og:title" content="Mumo Home Bakery (sample website)">
+<meta property="og:description" content="Pick from the menu, see the total and send the order in Messenger.">
+<meta name="robots" content="noindex">
+<!-- END -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f6b9c6'/><path d='M4 12h24M16 12v16' stroke='%23a5164c' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="sample" id="sample" hidden>Sample project by Chandler Noguera. This shop, its menu and its address are made up.</p>
+<header class="wrap top"><span class="name" data-shop="name"></span><span class="status" id="status"></span></header>
+<main class="wrap page">
+<div class="left">
+  <h1 data-shop="headline"></h1>
+  <p class="intro" data-shop="intro"></p>
+  <nav id="cats" aria-label="Menu sections"></nav>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <div id="menu"><p class="wait">Loading the menu</p></div>
+</div>
+
+<aside id="box" aria-labelledby="boxT" tabindex="-1">
+  <div class="lid"><span data-shop="name"></span></div>
+  <div class="trayb"><ul id="pieces" aria-hidden="true"></ul><p id="empty">Tap Add on anything you like and it goes in the box.</p></div>
+  <form id="order" novalidate>
+    <h2 id="boxT">Your order</h2>
+    <ul id="lines"></ul>
+    <p class="total"><span>Total</span><output id="total" aria-live="polite">₱0</output></p>
+    <div id="details">
+      <label for="who">Your name</label><input id="who" autocomplete="name" maxlength="60"><p class="err" id="whoE" hidden></p>
+      <fieldset><legend>How will you get it?</legend>
+        <label class="pick"><input type="radio" name="how" value="Pickup" checked>Pickup</label>
+        <label class="pick"><input type="radio" name="how" value="Delivery">Delivery</label></fieldset>
+      <p class="hint" id="howHint"></p>
+      <div id="addrRow" hidden><label for="addr">Delivery address</label><input id="addr" autocomplete="street-address" maxlength="160"><p class="err" id="addrE" hidden></p></div>
+      <label for="day">Date you need it</label><input id="day" type="date"><p class="hint" id="dayHint"></p><p class="err" id="dayE" hidden></p>
+      <label for="note">Note <span class="hint">(optional)</span></label><textarea id="note" rows="2" maxlength="300"></textarea>
+      <button class="go" type="submit" id="send">Send order in Messenger</button>
+      <p class="hint" data-shop="payment"></p>
+    </div>
+  </form>
+</aside>
+</main>
+
+<footer><div class="wrap foot">
+  <div><h2>Open hours</h2><table><tbody id="hours"></tbody></table></div>
+  <div><h2>Where to pick up</h2><p data-shop="address"></p><p><a id="map" target="_blank" rel="noopener" hidden>Open in Google Maps</a></p><h2>Delivery</h2><p data-shop="delivery"></p></div>
+</div></footer>
+
+<a class="bar" id="bar" href="#box" hidden><span id="barN"></span><b>See your order</b><span id="barT"></span></a>
+
+<dialog id="done" aria-labelledby="doneT">
+  <h2 id="doneT">Paste this in the chat</h2>
+  <p id="doneP"></p>
+  <textarea id="msg" readonly aria-label="Your order message" rows="10"></textarea>
+  <div class="acts"><a class="go" id="open" target="_blank" rel="noopener">Open Messenger</a><button class="alt" type="button" id="copy">Copy order</button><button class="alt" type="button" id="shut">Back to menu</button></div>
+</dialog>
+<noscript><p class="wrap">Please turn on JavaScript to see the menu.</p></noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

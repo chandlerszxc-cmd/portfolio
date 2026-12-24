@@ -1,0 +1,16 @@
+Item,Category,Size,Price,Available,Photo,Description
+Lemon loaf,Breads and loaves,Half,190,Yes,lemon-loaf.webp,"Soft lemon cake with a sugar glaze and fresh zest."
+Lemon loaf,Breads and loaves,Whole,350,Yes,lemon-loaf.webp,
+Country bread,Breads and loaves,1 round,180,Yes,country-bread.webp,"Crusty outside, soft inside. Good for two days."
+Chocolate chip cookies,Cookies,6 pieces,210,Yes,chip-cookies.webp,"Chewy middle, crisp edge, dark chocolate chunks."
+Chocolate chip cookies,Cookies,12 pieces,390,Yes,chip-cookies.webp,
+Double chocolate cookies,Cookies,6 pieces,240,Yes,double-choco-cookies.webp,"Cocoa dough with melted chocolate on top."
+Macarons,Cookies,6 pieces,330,No,macarons.webp,"Orange, raspberry and pistachio."
+Blueberry muffins,Small treats,4 pieces,260,Yes,blueberry-muffins.webp,"Baked with whole blueberries."
+Raspberry cupcakes,Small treats,4 pieces,320,Yes,raspberry-cupcakes.webp,"Vanilla cupcake with raspberry buttercream."
+Chocolate donuts,Small treats,4 pieces,220,Yes,donuts.webp,"Dipped in chocolate and covered in sprinkles."
+Sprinkle birthday cake,Cakes and pies,6 inches,950,Yes,birthday-cake.webp,"Vanilla cake with buttercream. Tell us the name in the note."
+Sprinkle birthday cake,Cakes and pies,8 inches,"1,450",Yes,birthday-cake.webp,
+Chocolate cake,Cakes and pies,Slice,165,Yes,chocolate-slice.webp,"Three layers of dark sponge and cream."
+Brown sugar bundt cake,Cakes and pies,1 cake,680,Yes,bundt-cake.webp,"Buttery, not too sweet. Serves ten."
+Apple pie,Cakes and pies,9 inches,720,Yes,apple-pie.webp,"Flaky crust with a cinnamon apple filling."
