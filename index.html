@@ -1,82 +1,146 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Chandler Noguera portfolio</title>
-<meta name="description" content="Chandler Noguera cleans up spreadsheets, builds Google Sheets trackers and tests websites for bugs.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
+<meta name="description" content="Chandler Noguera cleans spreadsheets, builds Google Sheets trackers, tests websites and makes simple websites. See the projects and starting prices.">
+<meta name="theme-color" content="#17143f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2317143f'/><path d='M8 17l5 5 11-12' fill='none' stroke='%23ffdc4d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<!-- The dot pattern, border beam, pointer glow, browser frame and theme reveal are plain CSS/JS versions of
+     Magic UI components (https://github.com/magicuidesign/magicui). MIT License, Copyright (c) Magic UI.
+     Full license text: magicui-license.txt -->
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fafafa,#111113);--ink:light-dark(#09090b,#f6f6f7);--mute:light-dark(#475569,#b6bcc8);--card:light-dark(#fff,#1b1b1f);--line:light-dark(#dcdce2,#36363d);--blue:#2563eb;--link:light-dark(#1d4ed8,#93b4ff);--bad:light-dark(#b42318,#ffa79e);--badbg:light-dark(#fdebe9,#43201d);--ok:light-dark(#166534,#8be0ab);--okbg:light-dark(#e9f7ee,#173524)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f2f3fc;--ink:#17143f;--mute:#55527a;--card:#fff;--line:#d9daee;--act:#3b34f0;--acth:#2a24c9;--link:#3029d6;--mark:#ffdc4d;--night:#17143f;--bad:#a3261b;--badbg:#ffe5e0;--ok:#0c5c41;--okbg:#d3f6e6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f0d2a;--ink:#f1f0ff;--mute:#b5b2da;--card:#1b1842;--line:#34306a;--act:#5650ff;--acth:#6d68ff;--link:#b3b0ff;--night:#17143f;--bad:#ffb3a8;--badbg:#4a1f2b;--ok:#93ecc8;--okbg:#123f3c}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,"Work Sans",sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,7.4vw,84px)}h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:clamp(24px,2.8vw,32px)}
-p{margin:0;max-width:58ch;text-wrap:pretty}a{color:var(--link)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
-.w{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
-nav strong{font:600 20px Outfit,sans-serif}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;transition:background .15s}
-.btn:hover{background:#1d4ed8}.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.alt:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.num{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.9rem,9vw,7.25rem);letter-spacing:-.045em;line-height:.92}h2{font-size:clamp(2.1rem,5vw,3.75rem)}h3{font-size:clamp(1.55rem,2.6vw,2.1rem)}
+p{margin:0;max-width:56ch;text-wrap:pretty}a{color:var(--link)}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.w{width:min(1240px,100% - clamp(32px,7vw,96px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:12px;background:var(--act);color:#fff;font:600 1.0625rem/1.2 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--acth)}
+.btn.y{background:var(--mark);color:#17143f}.btn.y:hover{background:#ffe88a}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.o:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.hero{display:grid;gap:22px;padding-block:clamp(20px,3.4vw,44px) clamp(48px,7vw,88px)}
-.hero p{font-size:clamp(18px,2vw,21px);color:var(--mute)}
-.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -34px rgb(9 9 11/.45);margin-top:10px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line)}
-.bar button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 15px "Work Sans",sans-serif;cursor:pointer}.bar button:hover{background:var(--bg)}
+
+.hero{background:var(--night);color:#fff;position:relative;padding-bottom:clamp(120px,15vw,200px)}
+.hero :focus-visible,.how :focus-visible{outline-color:var(--mark)}
+/* dot pattern */
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#7f79ff 1.3px,transparent 1.4px) 0 0/24px 24px;opacity:.5;-webkit-mask:radial-gradient(70% 80% at 88% 12%,#000,transparent);mask:radial-gradient(70% 80% at 88% 12%,#000,transparent)}
+.hero>*{position:relative}
+nav{display:flex;align-items:center;gap:clamp(8px,2vw,28px);padding-block:20px}
+.logo,nav .btn{white-space:nowrap}.logo{font-size:1.35rem;margin-right:auto}nav a:not(.btn){color:#fff;text-decoration:none;font-weight:500;padding:10px 0}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--mark)}
+.sun{width:48px;height:48px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;cursor:pointer;display:grid;place-items:center}.sun:hover{background:#ffffff33}
+.lead{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:end;padding-top:clamp(36px,6vw,84px)}
+.lead p{font-size:clamp(1.125rem,1.6vw,1.3rem);color:#d5d3f3;margin-bottom:24px}
+
+.demo{position:relative;margin-top:calc(-1*clamp(76px,10vw,140px));background:var(--card);border-radius:20px;box-shadow:0 30px 70px -30px rgb(23 20 63/.55)}
+.clip{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+/* border beam: passes twice, then stops */
+.beam{position:absolute;inset:0;border-radius:20px;border:3px solid transparent;pointer-events:none;-webkit-mask:linear-gradient(#0000,#0000) padding-box,linear-gradient(#000,#000) border-box;mask:linear-gradient(#0000,#0000) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:source-in;mask-composite:intersect}
+.beam::before{content:"";position:absolute;width:170px;aspect-ratio:1;background:linear-gradient(to left,#ffdc4d,#5650ff,transparent);offset-path:rect(0 auto auto 0 round 170px);opacity:0;animation:beam 5s linear 2}
+@keyframes beam{0%{offset-distance:0%;opacity:1}100%{offset-distance:100%;opacity:1}}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 14px 12px 22px;border-bottom:1px solid var(--line)}
+.seg{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 1rem "Instrument Sans",sans-serif;cursor:pointer}.seg button:hover{background:var(--card)}
 .wipe{--p:62%;position:relative}
-.wipe table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
-.wipe td{height:46px;padding:0 0 0 20px;border-bottom:1px solid var(--line);white-space:pre;overflow:hidden;font-variant-numeric:tabular-nums}.wipe tr:last-child td{border:0}
+.wipe table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1rem}
+.wipe td{height:50px;padding:0 0 0 22px;border-bottom:1px solid var(--line);white-space:pre;overflow:hidden;font-variant-numeric:tabular-nums}.wipe tr:last-child td{border:0}
 .wipe .x{color:var(--bad);background:var(--badbg)}
 .clean{position:absolute;inset:0;background:var(--card);clip-path:inset(0 0 0 var(--p))}.clean td{background:var(--okbg);color:var(--ok)}
-.hand{position:absolute;inset-block:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--blue);pointer-events:none}
-.hand svg{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--blue)}
+.hand{position:absolute;inset-block:0;left:var(--p);width:4px;margin-left:-2px;background:var(--act);pointer-events:none}
+.hand svg{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:14px;background:var(--act)}
 .wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .wipe input:focus-visible~.hand svg{outline:3px solid var(--link);outline-offset:3px}
-.note{font-size:15px!important}
-.work{display:grid;gap:clamp(56px,8vw,104px);padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
-.top{display:grid;gap:12px}.top p{color:var(--mute)}
-article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
-article>div:first-child{display:grid;gap:16px;justify-items:start}
-article .ask{color:var(--mute);font-size:17px}
-.pic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px)}
-.eq{display:grid;gap:16px}.eq div{display:grid;gap:6px}.eq span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.eq b{font:600 clamp(30px,4vw,44px)/1 Outfit,sans-serif}
-i.b{display:block;height:16px;border-radius:4px;background:var(--ink)}.eq .r i{background:var(--bad)}.eq .g i{background:var(--blue)}
-.st{display:grid;gap:12px;font-size:16px}.st div{display:grid;grid-template-columns:8.6em minmax(0,1fr) 7.4em;gap:12px;align-items:center}.st i{background:var(--blue)}.st .l i{background:var(--bad)}.st .l em{color:var(--bad)}.st em{font-style:normal;font-weight:600}
-figure{margin:0;display:grid;gap:18px}.shot{position:relative}.shot img{display:block;width:100%;height:auto;border-radius:8px}
-.pin{position:absolute;width:28px;height:28px;margin:-14px;border-radius:50%;background:#b42318;color:#fff;font:600 15px/28px Outfit,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}
+.note{color:var(--mute);margin-top:16px}
+
+.part{padding-top:clamp(80px,10vw,136px)}
+.top{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px)}.top p{color:var(--mute);font-size:1.125rem}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+/* tile with a pointer glow on its border */
+.tile{--mx:-300px;--my:-300px;--t:var(--card);--g:#5650ff;position:relative;border:2px solid transparent;border-radius:24px;overflow:hidden;background:linear-gradient(var(--t) 0 0) padding-box,radial-gradient(320px circle at var(--mx) var(--my),var(--g),var(--e,var(--line)) 100%) border-box}
+.txt{display:grid;gap:14px;justify-items:start;align-content:start;padding:clamp(22px,3vw,36px)}
+.txt p{color:var(--s,var(--mute))}.made{font-weight:600}
+.umbra{grid-column:1/-1;--t:#131214;--e:#35302a;--g:#e9bd66;--s:#c9c4bb;color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.umbra .txt{align-content:space-between;gap:28px}.umbra .txt>div{display:grid;gap:14px;justify-items:start}
+.umbra .made{color:#e9bd66}.umbra .btn{background:#e9bd66;color:#131214}.umbra .btn:hover{background:#f4d492}
+.umbra :focus-visible,.eco :focus-visible,.orbit :focus-visible{outline-color:#fff}
+.show{padding:clamp(18px,2.6vw,32px) 0 0;display:grid;gap:18px;align-content:end}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding-right:18px}
+.tabs button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#ffffff14;color:#fff;font:600 1rem "Instrument Sans",sans-serif;cursor:pointer}.tabs button:hover{background:#ffffff2b}.tabs button[aria-pressed=true]{background:#e9bd66;color:#131214}
+/* browser frame */
+.win{background:#2a282b;border-radius:14px 14px 0 0;overflow:hidden}
+.win>span{display:flex;gap:7px;padding:12px 14px}.win i{width:11px;height:11px;border-radius:50%;background:#ffffff40}
+.win img{width:100%;height:auto}
+.umbra .win{border-radius:14px 0 0 0}
+.clinic{grid-column:1/8;--t:#cde8f4;--e:#b3d8e8;--g:#b23350;--s:#33506e;color:#12355b}.clinic .btn{background:#b23350}.clinic .btn:hover{background:#942640}.clinic .win{background:#12355b}
+.eco{grid-column:1/8;--t:#0f2a1c;--e:#23503a;--g:#cdf08b;--s:#bdd3c4;color:#fff}.eco .win{background:#1d4630}
+.orbit{grid-column:8/13;grid-row:2/4;--t:#0a1730;--e:#1f3a63;--g:#7df5d8;--s:#b7c6e2;color:#fff;display:grid;grid-template-rows:auto 1fr}
+.orbit .made{color:#7df5d8}.eco .made{color:#cdf08b}
+.orbit img{width:calc(100% - clamp(44px,6vw,72px));height:0;min-height:100%;object-fit:cover;object-position:top;margin-inline:auto;border-radius:18px 18px 0 0}
+.clinic .win img,.eco .win img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+.clinic .win,.eco .win{margin-left:clamp(22px,3vw,36px);border-radius:14px 0 0 0}
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(28px,5vw,72px);margin:36px 0 0;padding:0;list-style:none}.also li{display:grid;gap:6px;border-top:3px solid var(--ink);padding-top:16px}.also h3{font-size:1.35rem}.also p{color:var(--mute)}
+
+.a{grid-column:1/6}.b{grid-column:6/13}.c{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+.pic{padding:0 clamp(22px,3vw,36px) clamp(22px,3vw,36px)}.c .pic{padding-top:clamp(22px,3vw,36px)}
+.eq{display:grid;gap:18px}.eq div{display:grid;gap:8px}.eq span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.num{font-size:2.5rem}
+i.b0{display:block;height:18px;border-radius:5px;background:var(--ink)}.eq .r i{background:#e8574a}.eq .g i{background:var(--act)}
+.st{display:grid;gap:12px}.st div{display:grid;grid-template-columns:8.2em minmax(0,1fr) 7em;gap:12px;align-items:center}.st i{background:var(--act)}.st .l i{background:#e8574a}.st em{font-style:normal;font-weight:600}.st .l em{color:var(--bad)}
+figure{margin:0;display:grid;gap:18px}.shot{position:relative}.shot img{width:100%;height:auto;border-radius:10px}
+.pin{position:absolute;width:30px;height:30px;margin:-15px;border-radius:9px;background:#a3261b;color:#fff;font-weight:700;line-height:30px;text-align:center;box-shadow:0 0 0 3px #fff}
 ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.how{background:light-dark(#18181b,#000);color:#fff;padding-block:clamp(56px,8vw,104px)}.how .w{display:grid;gap:40px}
-.how a:not(.btn){color:#b9ccff}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.steps div{display:grid;gap:10px;align-content:start;border-top:2px solid var(--blue);padding-top:18px}.steps p{color:#d4d4d8}
-.end{display:grid;gap:20px;justify-items:start;padding-top:clamp(24px,5vw,56px)}.end p{color:#d4d4d8}.mail{font:500 clamp(17px,2.6vw,26px)/1.3 Outfit,sans-serif;overflow-wrap:anywhere}
-@media(max-width:820px){article,.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.wipe td:nth-child(2),.wipe td:nth-child(5){display:none}.wipe td{padding-left:12px;font-size:14px}.st div{grid-template-columns:7em minmax(0,1fr) 6.6em;gap:8px;font-size:15px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.how{background:var(--night);color:#fff;margin-top:clamp(80px,10vw,136px);padding-block:clamp(72px,9vw,120px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px clamp(36px,7vw,104px);align-items:start}
+.how p{color:#d5d3f3}.steps{list-style:none;padding:0;margin:32px 0 0;gap:26px;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 18px}.steps li::before{content:counter(s);grid-row:1/3;width:44px;height:44px;border-radius:12px;background:var(--mark);color:#17143f;font:700 1.35rem/44px "Bricolage Grotesque",sans-serif;text-align:center}.steps h3{font-size:1.4rem;padding-top:8px}
+.jobs{width:100%;border-collapse:collapse}.jobs th,.jobs td{padding:20px 0;border-bottom:1px solid #ffffff38;text-align:left;font-weight:400;vertical-align:top}.jobs b{display:block;font-size:1.2rem;font-weight:600}.jobs span{color:#d5d3f3}.jobs td{text-align:right;padding-left:20px}.jobs .num{font-size:1.9rem;color:var(--mark);white-space:nowrap}
+.end{padding-block:clamp(80px,10vw,140px);display:grid;gap:24px;justify-items:start}.end p{color:var(--mute);font-size:1.125rem}.mail{font:600 clamp(1.1rem,3vw,2rem)/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mute)}
+
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-width:900px){nav a:not(.btn){display:none}.lead,.umbra,.two,.c{grid-template-columns:minmax(0,1fr)}.clinic,.eco,.orbit,.a,.b{grid-column:1/-1;grid-row:auto}.show{padding-left:clamp(18px,3vw,36px)}.orbit img{height:auto;min-height:0;aspect-ratio:4/5}.c .pic{padding-top:0}.umbra .txt{padding-bottom:0}}
+@media(max-width:640px){.logo{font-size:1.1rem}nav .btn{padding-inline:16px}.pin{width:22px;height:22px;margin:-11px;line-height:22px;font-size:.875rem;border-radius:7px;box-shadow:0 0 0 2px #fff}.wipe td:nth-child(2),.wipe td:nth-child(5){display:none}.wipe td{padding-left:12px;font-size:.875rem}.st div{grid-template-columns:6.6em minmax(0,1fr) 6.4em;gap:8px;font-size:.9375rem}.also{grid-template-columns:minmax(0,1fr)}.bar{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam{display:none}}
 </style></head><body>
-<header class="w"><nav><strong>Chandler Noguera</strong><a class="btn" href="#contact">Contact me</a></nav>
-<div class="hero">
-<h1>Send me the messy version.</h1>
-<p>I turn messy spreadsheets into clean ones, build simple Google Sheets trackers, and find website bugs before your customers do.</p>
-<div class="row"><a class="btn" href="#contact">Send a sample</a><a class="btn alt" href="#work">See my work</a></div>
-<div class="demo"><div class="bar"><strong>Drag to clean this list</strong><span><button id="mess" type="button">Messy</button><button id="tidy" type="button">Clean</button></span></div>
-<div class="wipe" id="wipe"><table id="raw" aria-label="Messy rows"></table><div class="clean"><table id="fix" aria-label="The same rows after cleaning"></table></div>
-<input id="pos" type="range" min="0" max="100" value="62" aria-label="Show more of the messy or the clean list"><div class="hand"><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 15l-7 7 7 7M27 15l7 7-7 7"/></svg></div></div></div>
-<p class="note">Rows from my first sample project. The names and contacts are made up.</p>
+<header class="hero"><div class="w">
+<nav aria-label="Main"><span class="logo">Chandler Noguera</span><a href="#built">Projects</a><a href="#sheets">Sheets and testing</a><a href="#prices">Prices</a><button class="sun" id="sun" type="button" aria-label="Dark mode" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button><a class="btn y" href="#contact">Contact me</a></nav>
+<div class="lead"><h1>Send me the messy version.</h1><div><p>I clean up spreadsheets, build Google Sheets trackers, test websites for bugs and make simple websites.</p><div class="row"><a class="btn y" href="#contact">Send a sample</a><a class="btn o" href="#built">See my projects</a></div></div></div>
 </div></header>
-<main id="work" class="w work">
-<div class="top"><h2>Which one sounds like you?</h2><p>I am new to freelancing, so these are practice projects and not client work. Every file is open for you to check.</p></div>
-<article><div><p class="ask">Spreadsheet cleanup</p><h3>“My list is full of duplicates.”</h3><p>I remove repeats, fix names, dates and phone numbers, and log every change. Missing details are flagged for you, never guessed.</p><a class="btn alt" href="https://docs.google.com/spreadsheets/d/1Fd282_noSWYqBWqZAPT7S3KIAc4-jDH7X4H8Ig6azME/view">Open the cleaned list</a></div>
-<div class="pic eq"><div><span>Rows received<b>68</b></span><i class="b"></i></div><div class="r"><span>Duplicates removed<b>8</b></span><i class="b" style="width:11.8%"></i></div><div class="g"><span>Clean orders<b>60</b></span><i class="b" style="width:88.2%"></i></div></div></article>
-<article><div><p class="ask">Google Sheets tracker</p><h3>“I never know what is in stock.”</h3><p>Add one line per sale or delivery. Stock, monthly sales and the reorder list update by themselves.</p><a class="btn alt" href="https://docs.google.com/spreadsheets/d/1y91C1A9xRw91yzAwsairXlThHEdIfk5WlFhqJ6vx60U/view">Open the tracker</a></div>
-<div class="pic st" id="stock"></div></article>
-<article><div><p class="ask">Website testing</p><h3>“Something on my site is broken.”</h3><p>I click through your site like a customer and write down each problem with steps, a screenshot and how serious it is. On this practice shop, 26 checks turned up 13 bugs.</p><a class="btn alt" href="https://docs.google.com/spreadsheets/d/1kXtnrBVkQ7iF88DWxQom6BHN9qwvpi2L7_VnWw4mVGY/view">Open the test report</a></div>
-<figure class="pic"><div class="shot"><img src="cart-crop.jpg" width="964" height="196" alt="Practice shop cart with two items. Both line totals show $00.00."><span class="pin" style="left:88.5%;top:35%">1</span><span class="pin" style="left:75%;top:63%">2</span></div><figcaption><ol><li>The remove button does nothing.</li><li>Three drills cost $00.00 instead of $357.72.</li></ol></figcaption></figure></article>
+<main>
+<div class="w"><div class="demo"><div class="clip"><div class="bar"><strong>Drag to clean this list</strong><span class="seg"><button id="mess" type="button">Messy</button><button id="tidy" type="button">Clean</button></span></div>
+<div class="wipe" id="wipe"><table id="raw" aria-label="Messy rows"></table><div class="clean"><table id="fix" aria-label="The same rows after cleaning"></table></div>
+<input id="pos" type="range" min="0" max="100" value="62" aria-label="Show more of the messy or the clean list"><div class="hand"><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 15l-7 7 7 7M27 15l7 7-7 7"/></svg></div></div></div><div class="beam" aria-hidden="true"></div></div>
+<p class="note">Rows from my first sample project. The names and contacts are made up.</p></div>
+
+<section class="part w" id="built"><div class="top"><h2>Websites and apps I have built</h2><p>I am an IT student and new to freelancing. These are school and practice projects, not client work, and the screens show made-up data.</p></div>
+<div class="grid">
+<article class="tile umbra"><div class="txt"><div><h3>Umbra Lens</h3><p class="made">Booking website for a photography studio</p><p>Clients pick a package, book a date and send proof of payment. The studio approves requests, blocks double bookings and reads its reports.</p><p>PHP and MySQL, school team project</p></div><a class="btn" href="https://umbra-lens.vercel.app/">Open the live site</a></div>
+<div class="show"><div class="tabs" role="group" aria-label="Umbra Lens screens"><button type="button" aria-pressed="true" data-s="packages" data-a="Three photography packages with prices and what each one includes">Packages</button><button type="button" aria-pressed="false" data-s="bookings" data-a="Booking list with status, payment and balance">Bookings</button><button type="button" aria-pressed="false" data-s="payments" data-a="Payment screenshots waiting to be checked">Payments</button><button type="button" aria-pressed="false" data-s="reports" data-a="Report with bookings by status and revenue">Reports</button></div>
+<div class="win"><span aria-hidden="true"><i></i><i></i><i></i></span><img id="scr" src="img/umbra-packages.webp" width="1280" height="800" alt="Three photography packages with prices and what each one includes"></div></div></article>
+<article class="tile clinic"><div class="txt"><h3>Dental clinic website</h3><p>A one-page site for a made-up clinic. Patients tap the tooth that hurts and see what to book and the cost.</p><a class="btn" href="sample-dental/">Try the clinic site</a></div><div class="win"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="img/clinic.webp" width="1280" height="800" loading="lazy" alt="Clinic home page with a tooth chart and prices"></div></article>
+<article class="tile orbit"><div class="txt"><h3>Orbit Defender</h3><p class="made">A game inside my Windows study app</p><p>Built in Visual Basic .NET with three difficulty levels, bosses and a saved top ten.</p></div><img src="img/orbit.webp" width="720" height="1094" loading="lazy" alt="Space game with a small ship firing at enemies"></article>
+<article class="tile eco"><div class="txt"><h3>EcoCollect</h3><p class="made">Waste collection system for a barangay</p><p>Records each pickup, gives households points for rewards and shows every street its next collection day. A school project in PHP and MySQL.</p></div><div class="win"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="img/eco.webp" width="1280" height="800" loading="lazy" alt="Dashboard with waste collected, households and a weekly chart"></div></article>
+</div>
+<ul class="also"><li><h3>Study planner</h3><p>A Python web app that lists class deadlines, sends reminders and makes practice quizzes.</p></li><li><h3>Faculty helpdesk queue</h3><p>A Java group project that serves support tickets in order. <a href="https://github.com/chandlerszxc-cmd/faculty-ticketing-system">Read the code</a></p></li></ul></section>
+
+<section class="part w" id="sheets"><div class="top"><h2>Which one sounds like you?</h2><p>Practice projects you can open and check.</p></div>
+<div class="grid">
+<article class="tile a"><div class="txt"><h3>“My list is full of duplicates.”</h3><p>I remove repeats, fix names, dates and phone numbers, and log every change. Missing details are flagged for you, never guessed.</p><a class="btn o" href="https://docs.google.com/spreadsheets/d/1Fd282_noSWYqBWqZAPT7S3KIAc4-jDH7X4H8Ig6azME/view">Open the cleaned list</a></div>
+<div class="pic eq"><div><span>Rows received<b class="num">68</b></span><i class="b0"></i></div><div class="r"><span>Duplicates removed<b class="num">8</b></span><i class="b0" style="width:11.8%"></i></div><div class="g"><span>Clean orders<b class="num">60</b></span><i class="b0" style="width:88.2%"></i></div></div></article>
+<article class="tile b"><div class="txt"><h3>“I never know what is in stock.”</h3><p>Add one line per sale or delivery. Stock, monthly sales and the reorder list update by themselves.</p><a class="btn o" href="https://docs.google.com/spreadsheets/d/1y91C1A9xRw91yzAwsairXlThHEdIfk5WlFhqJ6vx60U/view">Open the tracker</a></div><div class="pic st" id="stock"></div></article>
+<article class="tile c"><div class="txt"><h3>“Something on my site is broken.”</h3><p>I click through your site like a customer and write down each problem with steps, a screenshot and how serious it is. On this practice shop, 26 checks turned up 13 bugs.</p><a class="btn o" href="https://docs.google.com/spreadsheets/d/1kXtnrBVkQ7iF88DWxQom6BHN9qwvpi2L7_VnWw4mVGY/view">Open the test report</a></div>
+<figure class="pic"><div class="shot"><img src="cart-crop.jpg" width="964" height="196" loading="lazy" alt="Practice shop cart with two items. Both line totals show $00.00."><span class="pin" style="left:88.5%;top:35%">1</span><span class="pin" style="left:75%;top:63%">2</span></div><figcaption><ol><li>The remove button does nothing.</li><li>Three drills cost $00.00 instead of $357.72.</li></ol></figcaption></figure></article>
+</div></section>
+
+<section class="how" id="prices"><div class="w two"><div><h2>You know the price before I start</h2><ol class="steps"><li><h3>Send a sample</h3><p>A few rows or a page link. Take out anything private first.</p></li><li><h3>Get a plan</h3><p>I reply with what I would do, the price and the finish date.</p></li><li><h3>Check the work</h3><p>Your original stays untouched, and you get a list of every change or bug.</p></li></ol></div>
+<table class="jobs"><tbody><tr><th scope="row"><b>Website check</b><span>Up to 5 pages, with a list of problems and steps</span></th><td><span class="num">₱500</span></td></tr><tr><th scope="row"><b>One-page website</b><span>Works on phones, with map and contact buttons. A .com name is extra.</span></th><td><span class="num">₱2,500</span></td></tr><tr><th scope="row"><b>Spreadsheet cleanup or tracker</b><span>Depends on the number of rows and how messy they are</span></th><td><span>Price after I see a sample</span></td></tr></tbody></table></div></section>
+<section class="end w" id="contact"><h2>What should I fix first?</h2><p>Based in the Philippines, available 20 to 30 hours a week. Email or chat is enough, no call needed.</p><span class="mail">noguera.chandler.espenilla@gmail.com</span><div class="row"><a class="btn" href="mailto:noguera.chandler.espenilla@gmail.com?subject=Project%20for%20Chandler">Email Chandler</a><button class="btn o" id="copy" type="button">Copy email address</button></div></section>
 </main>
-<section class="how"><div class="w"><h2>You know the price before I start</h2><div class="steps">
-<div><h3>Send a sample</h3><p>A few rows or a page link. Take out anything private first.</p></div>
-<div><h3>Get a plan</h3><p>I reply with what I would fix, the price and the finish date.</p></div>
-<div><h3>Check the work</h3><p>Your original stays untouched, and you get a list of every change or bug.</p></div></div>
-<div class="end" id="contact"><h2>What should I fix first?</h2><p>Based in the Philippines, available 20 to 30 hours a week.</p><a class="btn" href="mailto:noguera.chandler.espenilla@gmail.com?subject=Project%20for%20Chandler">Email Chandler</a><span class="mail">noguera.chandler.espenilla@gmail.com</span></div></div></section>
+<footer><div class="w">Some interface effects are adapted from <a href="https://github.com/magicuidesign/magicui">Magic UI</a> (<a href="magicui-license.txt">MIT License</a>).</div></footer>
 <script>{
 const $=i=>document.getElementById(i);
 const raw=[['Daniel   Clark','212-555-0101','New York','September 14, 2026','Paid'],['Priya   Bennett','2135550102','la','2026-09-03','PAID'],['Lucas   Miller','713.555.0103','Los Angeles','27-Aug-2026','Pending'],['Owen Cruz','+1 212 555 0107','houston','7/11/2026','pend.'],['victor pereira','312.555.0109','New York','October 18, 2026','PAID']];
@@ -90,5 +154,14 @@ pos.step='any';pos.addEventListener('input',()=>{cancelAnimationFrame(run);set(p
 pos.addEventListener('keydown',e=>{const d={ArrowLeft:-10,ArrowDown:-10,ArrowRight:10,ArrowUp:10}[e.key];if(d){e.preventDefault();go(Math.min(100,Math.max(0,+pos.value+d)))}});
 $('mess').onclick=()=>go(100);$('tidy').onclick=()=>go(0);
 const s=[['House Blend',62],['Dark Roast',47],['Decaf',39],['Paper Filters',23],['Black Tea',10,1],['Ceramic Mug',8,1],['Green Tea',2,1]];
-$('stock').innerHTML='<strong>Stock on hand, 7 of 10 products</strong>'+s.map(([n,v,l])=>`<div class="${l?'l':''}"><span>${n}</span><i class="b" style="width:${v/62*100}%"></i><em>${v}${l?', reorder':''}</em></div>`).join('');
+$('stock').innerHTML='<strong>Stock on hand, 7 of 10 products</strong>'+s.map(([n,v,l])=>`<div class="${l?'l':''}"><span>${n}</span><i class="b0" style="width:${v/62*100}%"></i><em>${v}${l?', reorder':''}</em></div>`).join('');
+document.querySelectorAll('.tile').forEach(t=>{t.onpointermove=e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')};t.onpointerleave=()=>{t.style.setProperty('--mx','-300px');t.style.setProperty('--my','-300px')}});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('scr').src=`img/umbra-${b.dataset.s}.webp`;$('scr').alt=b.dataset.a});
+const root=document.documentElement,sun=$('sun'),paint=t=>{root.dataset.theme=t;sun.setAttribute('aria-pressed',t==='dark')};
+let saved;try{saved=localStorage.theme}catch{}paint(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+sun.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark',done=()=>{paint(t);try{localStorage.theme=t}catch{}};
+if(calm||!document.startViewTransition)return done();
+const r=sun.getBoundingClientRect(),x=(r.left+r.width/2)/innerWidth*100,y=(r.top+r.height/2)/innerHeight*100;
+document.startViewTransition(done).ready.then(()=>root.animate({clipPath:[`circle(0% at ${x}% ${y}%)`,`circle(150% at ${x}% ${y}%)`]},{duration:550,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})};
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('noguera.chandler.espenilla@gmail.com');b.textContent='Email address copied'}catch{b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent='Copy email address',2500)};
 }</script></body></html>

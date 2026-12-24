@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bagang Dental Clinic (sample website)</title>
+<meta name="description" content="Sample one-page website for a made-up dental clinic, by Chandler Noguera.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23b23350'/><rect x='8' y='7' width='16' height='18' rx='6' fill='white'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--rinse:#cde8f4;--rinse-2:#e9f5fa;--ink:#12355b;--soft:#3f5c7a;--gum:#f08a9b;--deep:#b23350;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3,.name{font-family:"Baloo 2",Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,4.5rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.375rem;font-weight:700}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sample{background:var(--ink);color:#fff;text-align:center;padding:9px 16px;font-size:.9375rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2px solid var(--deep);border-radius:999px;background:var(--deep);color:#fff;font:600 1.0625rem/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#942640;border-color:#942640}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.hero{background:var(--rinse);padding-bottom:clamp(40px,6vw,72px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}
+.name{font-size:1.5rem;font-weight:700}
+.bar nav{display:flex;gap:24px}
+.bar nav a{text-decoration:none;font-weight:600;padding:10px 0}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.mouth{display:grid;grid-template-columns:1fr minmax(0,470px);gap:16px clamp(24px,5vw,72px);align-items:center;padding-top:16px}
+.lead{margin-top:18px;font-size:1.1875rem;color:var(--soft)}
+.jaw{display:block;width:100%;height:auto;overflow:visible}
+.tooth{cursor:pointer;outline:none}
+.tooth rect{fill:#fff;stroke:var(--ink);stroke-width:2.5;transition:fill .15s}
+.tooth:hover rect{fill:#ffe3e8}
+.tooth[aria-pressed=true] rect{fill:var(--deep)}
+.tooth:focus-visible rect{stroke-width:6}
+.flip{display:flex;justify-content:center;gap:6px;background:#fff;border-radius:999px;padding:5px;width:max-content;margin:10px auto 0}
+.flip button{border:0;background:transparent;color:var(--ink);font:600 1rem Figtree,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer}
+.flip button[aria-pressed=true]{background:var(--ink);color:#fff}
+.answer{margin-top:28px;background:#fff;border-radius:22px 22px 22px 4px;padding:24px 26px;min-height:214px}
+.answer p{margin:8px 0 18px;color:var(--soft)}
+
+section{padding:clamp(56px,8vw,104px) 0}
+.prices .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,6vw,88px)}
+.prices p{margin-top:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:17px 0;border-bottom:2px solid var(--rinse);text-align:left;vertical-align:top;font-weight:400}
+th b{display:block;font-weight:600;font-size:1.125rem}
+th span{color:var(--soft)}
+td{text-align:right;white-space:nowrap;font-weight:600;font-size:1.125rem;font-variant-numeric:tabular-nums;padding-left:20px}
+
+.visit{background:var(--rinse-2)}
+.visit .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,88px);align-items:start}
+.status{display:inline-block;margin:16px 0 8px;font-weight:600;padding:6px 16px;border-radius:999px;background:#fff}
+.status.open{background:var(--ink);color:#fff}
+.hours td,.hours th{padding:11px 0;border-color:#cfe3ec;font-size:1.0625rem}
+.hours .today th,.hours .today td{font-weight:700;color:var(--deep)}
+.map{display:block;width:100%;height:auto;border-radius:22px;margin:18px 0 14px}
+
+.ask .wrap{max-width:780px}
+details{border-bottom:2px solid var(--rinse)}
+details:first-of-type{margin-top:22px}
+summary{cursor:pointer;padding:19px 40px 19px 0;font-weight:600;font-size:1.1875rem;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font:600 1.75rem/1.2 "Baloo 2",sans-serif;color:var(--deep)}
+details[open] summary::after{content:"–"}
+details p{padding:0 40px 22px 0;color:var(--soft)}
+
+.end{background:var(--gum);padding:clamp(48px,7vw,84px) 0}
+.end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.end p{margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.end .btn:not(.line){background:var(--ink);border-color:var(--ink)}
+footer{background:var(--ink);color:#fff;padding:28px 0}
+footer p{max-width:75ch}
+
+dialog{border:0;border-radius:22px;padding:28px;width:min(460px,100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgb(18 53 91/.6)}
+dialog blockquote{margin:16px 0;padding:16px 18px;background:var(--rinse-2);border-radius:18px 18px 18px 4px}
+dialog .btn{margin-top:20px;width:100%}
+.thumb{display:none}
+@media(max-width:820px){
+ .bar nav{display:none}
+ .mouth,.prices .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+ .mouth>div:first-child{display:contents}
+ .mouth h1,.mouth .lead{order:0}.lead{margin-top:0}
+ .jawbox{order:1;max-width:330px;width:100%;margin-inline:auto}
+ .answer{order:2;margin-top:4px;scroll-margin-bottom:90px}
+ .thumb{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--rinse);z-index:5}
+ .thumb .btn{padding:8px 10px}
+ body{padding-bottom:74px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sample">Sample project by Chandler Noguera. This clinic, its prices and its contacts are made up.</div>
+<header class="hero">
+ <div class="wrap">
+  <div class="bar"><span class="name">Bagang Dental Clinic</span><nav aria-label="Main"><a href="#prices">Prices</a><a href="#visit">Hours and map</a><a href="#questions">Questions</a></nav></div>
+  <div class="mouth">
+   <div>
+    <h1>Tap the tooth that bothers you</h1>
+    <p class="lead">See what to book and what it costs before you visit our clinic in Quezon City.</p>
+    <div class="answer" aria-live="polite"><h3 id="aTitle"></h3><p id="aText"></p><button class="btn" type="button" data-act="message">Message the clinic</button></div>
+   </div>
+   <div class="jawbox">
+    <svg class="jaw" viewBox="0 0 440 420" role="group" aria-label="Tooth chart"><g id="arch"></g><text id="jawName" x="220" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="26" fill="#12355b"></text></svg>
+    <div class="flip" role="group" aria-label="Choose a row of teeth"><button type="button" data-jaw="Upper" aria-pressed="true">Upper teeth</button><button type="button" data-jaw="Lower" aria-pressed="false">Lower teeth</button></div>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+<section class="prices" id="prices"><div class="wrap">
+ <div><h2>Prices you can plan for</h2><p>The dentist checks your teeth first and tells you the final price before starting.</p></div>
+ <table><tbody>
+ <tr><th scope="row"><b>Check-up</b><span>Exam and advice, about 20 minutes</span></th><td>₱500</td></tr>
+ <tr><th scope="row"><b>Cleaning</b><span>Tartar removal and polish</span></th><td>from ₱1,000</td></tr>
+ <tr><th scope="row"><b>Tooth-colored filling</b><span>Price is per surface</span></th><td>from ₱1,000</td></tr>
+ <tr><th scope="row"><b>Simple extraction</b><span>With local anesthesia</span></th><td>from ₱1,200</td></tr>
+ <tr><th scope="row"><b>Wisdom tooth removal</b><span>X-ray needed first</span></th><td>from ₱8,000</td></tr>
+ <tr><th scope="row"><b>Braces</b><span>Monthly payments available</span></th><td>from ₱40,000</td></tr>
+ </tbody></table>
+</div></section>
+<section class="visit" id="visit"><div class="wrap">
+ <div><h2>When we are open</h2><span class="status" id="status"></span>
+ <table class="hours"><tbody id="hours"></tbody></table></div>
+ <div><h2>How to find us</h2>
+ <svg class="map" viewBox="0 0 520 300" role="img" aria-label="Drawn map. The clinic is on Halimbawa Street, beside the bakery and across from the school."><rect width="520" height="300" fill="#cde8f4"/><g stroke="#fff" stroke-width="34" fill="none"><path d="M-10 205H530"/><path d="M165 -10V310"/></g><path d="M395 -10V310" stroke="#fff" stroke-width="20"/><g fill="#a9d3e6"><rect x="24" y="30" width="104" height="138" rx="10"/><rect x="24" y="240" width="104" height="80" rx="10"/><rect x="200" y="240" width="166" height="80" rx="10"/><rect x="422" y="30" width="120" height="138" rx="10"/></g><rect x="294" y="100" width="72" height="68" rx="10" fill="#a9d3e6"/><rect x="200" y="84" width="82" height="84" rx="12" fill="#b23350"/><rect x="225" y="106" width="32" height="38" rx="11" fill="#fff"/><g font-family="Figtree,sans-serif" font-size="16" font-weight="600" fill="#12355b"><text x="20" y="211">Halimbawa Street</text><text x="306" y="140">Bakery</text><text x="250" y="275">School</text><text x="200" y="70">Bagang Dental</text></g></svg>
+ <p>12 Halimbawa Street, Quezon City. We are beside the bakery and across from the school. Two parking spaces in front.</p></div>
+</div></section>
+<section class="ask" id="questions"><div class="wrap"><h2>Before your first visit</h2>
+ <details open><summary>Do I need an appointment?</summary><p>Walk-ins are welcome, but patients with a booking go first. Message us and we will reply with the next free time.</p></details>
+ <details><summary>How can I pay?</summary><p>Cash, GCash or Maya. Please ask us about HMO cards before you visit, because each plan is different.</p></details>
+ <details><summary>What should I bring?</summary><p>One valid ID, a list of your medicines and any old dental X-rays. Children need a parent or guardian with them.</p></details>
+</div></section>
+<section class="end"><div class="wrap"><div><h2>Tooth still bothering you?</h2><p>Message us or call 0900 000 0000 during clinic hours.</p></div><div class="acts"><button class="btn" type="button" data-act="message">Message the clinic</button><button class="btn line" type="button" data-act="call">Call the clinic</button></div></div></section>
+</main>
+<footer><div class="wrap"><p>Sample website made by Chandler Noguera to show what a one-page clinic site can look like. Bagang Dental Clinic is not a real business. <a href="../">See the portfolio</a></p></div></footer>
+<div class="thumb"><button class="btn line" type="button" data-act="call">Call</button><button class="btn" type="button" data-act="message">Message</button></div>
+<dialog id="dlg" aria-labelledby="dTitle"><h3 id="dTitle"></h3><blockquote id="dMsg"></blockquote><p id="dNote"></p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const kinds={
+ wisdom:{n:'wisdom tooth',w:44,h:44,t:'Book a check-up with an X-ray. The check-up is ₱500. If the tooth has to come out, removal starts at ₱8,000.'},
+ molar:{n:'molar',w:48,h:48,t:'Book a check-up for ₱500. If it is a cavity, a tooth-colored filling starts at ₱1,000.'},
+ premolar:{n:'premolar',w:37,h:42,t:'Book a check-up for ₱500. If it is a cavity, a tooth-colored filling starts at ₱1,000.'},
+ canine:{n:'canine',w:33,h:46,t:'Book a check-up for ₱500. Sore gums around this tooth may only need a cleaning, from ₱1,000.'},
+ front:{n:'front tooth',w:34,h:42,t:'Book a check-up for ₱500. A small chip can often be fixed with a tooth-colored filling, from ₱1,000.'}};
+const half=['wisdom','molar','molar','premolar','premolar','canine','front','front'],row=[...half,...half.slice().reverse()];
+let jaw='Upper',picked=null;
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e}
+function draw(){
+ const g=$('#arch');g.textContent='';const up=jaw==='Upper',fy=y=>up?y:420-y;
+ // walk along the curve so each tooth gets space that matches its width
+ const pt=t=>[220-168*Math.cos(t),392-342*Math.pow(Math.sin(t),.8)],N=1200,P=[];let L=0,o=pt(0);
+ for(let i=0;i<=N;i++){const p=pt(Math.PI*i/N);L+=Math.hypot(p[0]-o[0],p[1]-o[1]);P.push([L,...p]);o=p}
+ el('path',{d:'M'+P.filter((_,i)=>i%20===0).map(p=>p[1].toFixed(1)+' '+fy(p[2]).toFixed(1)).join('L'),fill:'none',stroke:'#f08a9b','stroke-width':74,'stroke-linecap':'round'},g);
+ const sum=row.reduce((s,k)=>s+kinds[k].w,0),gap=(L-sum)/row.length;let d=gap/2;
+ row.forEach((k,i)=>{const c=kinds[k],m=d+c.w/2;d+=c.w+gap;const j=P.findIndex(p=>p[0]>=m),a=P[Math.max(0,j-8)],b=P[Math.min(N,j+8)];
+  const ang=Math.atan2(fy(b[2])-fy(a[2]),b[1]-a[1])*180/Math.PI,side=i<8?'left':'right';
+  const t=el('g',{class:'tooth',role:'button',tabindex:0,'aria-pressed':picked===i,'aria-label':`${jaw} ${c.n}, ${side} side of the chart, tooth ${i+1} of 16`,transform:`translate(${P[j][1].toFixed(1)} ${fy(P[j][2]).toFixed(1)}) rotate(${ang.toFixed(1)})`},g);
+  el('rect',{x:-c.w/2,y:-c.h/2,width:c.w,height:c.h,rx:k==='canine'?16:13},t);
+  t.onclick=()=>pick(i);t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}};
+ });
+ const jn=$('#jawName');jn.textContent=jaw+' teeth';jn.setAttribute('y',up?290:148);
+}
+function show(){
+ if(picked===null){$('#aTitle').textContent='Not sure which one?';$('#aText').textContent='That is fine. Book a check-up for ₱500 and the dentist will look for you.'}
+ else{const k=kinds[row[picked]];$('#aTitle').textContent=`${jaw} ${k.n}`;$('#aText').textContent=k.t}
+}
+function pick(i){picked=picked===i?null:i;document.querySelectorAll('.tooth').forEach((t,n)=>t.setAttribute('aria-pressed',n===picked));show();if(innerWidth<=820&&picked!==null)$('.answer').scrollIntoView({block:'nearest'})}
+document.querySelectorAll('[data-jaw]').forEach(b=>b.onclick=()=>{jaw=b.dataset.jaw;picked=null;document.querySelectorAll('[data-jaw]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();show()});
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+ const call=b.dataset.act==='call';$('#dTitle').textContent=call?'Call the clinic':'Your message is ready';
+ $('#dMsg').textContent=call?'0900 000 0000':picked===null?'Hi! I would like to book a check-up. When is your next free time?':`Hi! My ${jaw.toLowerCase()} ${kinds[row[picked]].n} is bothering me. When is your next free time?`;
+ $('#dNote').textContent=call?'On a real website, this button starts the call.':'On a real website, this button opens Messenger. Nothing was sent.';$('#dlg').showModal()});
+const H=[null,[9,18],[9,18],[9,18],[9,18],[9,18],[9,15]],D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const f=h=>(h%12||12)+(h<12?' AM':' PM'),ph=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'})),day=ph.getDay(),hr=ph.getHours()+ph.getMinutes()/60;
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===day?'today':''}"><th scope="row">${D[i]}</th><td>${H[i]?f(H[i][0])+' to '+f(H[i][1]):'Closed'}</td></tr>`).join('');
+const now=H[day],open=now&&hr>=now[0]&&hr<now[1];
+if(open)$('#status').textContent='Open now until '+f(now[1]);
+else{let n=0;if(!(now&&hr<now[0])){n=1;while(!H[(day+n)%7])n++}const x=(day+n)%7;$('#status').textContent=`Closed now. Opens ${n===0?'today':n===1?'tomorrow':D[x]} at ${f(H[x][0])}`}
+$('#status').classList.toggle('open',!!open);
+draw();show();
+</script>
+</body>
+</html>
