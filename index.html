@@ -3,165 +3,134 @@
 <title>Chandler Noguera portfolio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Chandler Noguera cleans spreadsheets, builds Google Sheets trackers, tests websites and makes simple websites. See the projects and starting prices.">
-<meta name="theme-color" content="#17143f">
+<meta name="theme-color" content="#f2f3fc">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2317143f'/><path d='M8 17l5 5 11-12' fill='none' stroke='%23ffdc4d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
-<!-- The dot pattern, border beam, pointer glow, browser frame and theme reveal are plain CSS/JS versions of
+<link rel="stylesheet" href="style.css">
+<!-- The pointer glow, browser frame, marquee and theme reveal are plain CSS/JS versions of
      Magic UI components (https://github.com/magicuidesign/magicui). MIT License, Copyright (c) Magic UI.
      Full license text: magicui-license.txt -->
-<style>
-:root{color-scheme:light;--bg:#f2f3fc;--ink:#17143f;--mute:#55527a;--card:#fff;--line:#d9daee;--act:#3b34f0;--acth:#2a24c9;--link:#3029d6;--mark:#ffdc4d;--night:#17143f;--bad:#a3261b;--badbg:#ffe5e0;--ok:#0c5c41;--okbg:#d3f6e6}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f0d2a;--ink:#f1f0ff;--mute:#b5b2da;--card:#1b1842;--line:#34306a;--act:#5650ff;--acth:#6d68ff;--link:#b3b0ff;--night:#17143f;--bad:#ffb3a8;--badbg:#4a1f2b;--ok:#93ecc8;--okbg:#123f3c}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo,.num{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.9rem,9vw,7.25rem);letter-spacing:-.045em;line-height:.92}h2{font-size:clamp(2.1rem,5vw,3.75rem)}h3{font-size:clamp(1.55rem,2.6vw,2.1rem)}
-p{margin:0;max-width:56ch;text-wrap:pretty}a{color:var(--link)}img{display:block;max-width:100%}
-:focus-visible{outline:3px solid var(--link);outline-offset:3px}
-.w{width:min(1240px,100% - clamp(32px,7vw,96px));margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:12px;background:var(--act);color:#fff;font:600 1.0625rem/1.2 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--acth)}
-.btn.y{background:var(--mark);color:#17143f}.btn.y:hover{background:#ffe88a}
-.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.o:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
-.row{display:flex;flex-wrap:wrap;gap:12px}
+<script>
+/* Runs before the first paint: theme, saved reading options, and whether the intro still has to play. */
+{const d=document.documentElement,get=(s,k)=>{try{return s()[k]}catch{}},L=()=>localStorage,q=m=>matchMedia(m).matches;
+d.classList.add('js');d.dataset.theme=get(L,'theme')||(q('(prefers-color-scheme:dark)')?'dark':'light');
+let o={};try{o=JSON.parse(get(L,'reading')||'{}')||{}}catch{}
+d.dataset.size=o.size||0;for(const k of['contrast','calm','lines'])d.classList.toggle(k,!!o[k]);
+if(q('(prefers-reduced-motion:reduce)'))d.classList.add('calm');
+if(!location.hash&&!d.classList.contains('calm')&&!get(()=>sessionStorage,'intro'))d.classList.add('intro-on')}
+</script></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2.500h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.500"/><path d="M4 10h16M4 15h16M10 10v10"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.500 4H19a1 1 0 011 1v6.500L11.500 20a1.500 1.500 0 01-2 0L4 14.500a1.500 1.500 0 010-2z"/><circle cx="15.500" cy="8.500" r="1.300"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-3.800 3.700-5.500 7.500-5.500s6.700 1.700 7.500 5.500"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L15 9M17 3v4M15 5h4M7 4v3M5.500 5.500h3M19 13v3M17.500 14.500h3"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7.500" y="8" width="9" height="12" rx="4.500"/><path d="M9.500 8a2.500 2.500 0 015 0M12 12v8M7.500 12L4 10M16.500 12l3.500-2M7.500 16H4M16.500 16H20"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-read" viewBox="0 0 24 24"><circle cx="12" cy="4.500" r="1.700"/><path d="M4.500 8.500L12 10l7.500-1.500M12 10v4.500M12 14.500L8.500 21M12 14.500l3.500 6.500"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500h.01M17.500 13.500h.01"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></symbol>
+<symbol id="i-git" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0016 8c0-4.420-3.580-8-8-8z"/></symbol>
+</defs></svg>
 
-.hero{background:var(--night);color:#fff;position:relative;padding-bottom:clamp(120px,15vw,200px)}
-.hero :focus-visible,.how :focus-visible{outline-color:var(--mark)}
-/* dot pattern */
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#7f79ff 1.3px,transparent 1.4px) 0 0/24px 24px;opacity:.5;-webkit-mask:radial-gradient(70% 80% at 88% 12%,#000,transparent);mask:radial-gradient(70% 80% at 88% 12%,#000,transparent)}
-.hero>*{position:relative}
-nav{display:flex;align-items:center;gap:clamp(8px,2vw,28px);padding-block:20px}
-.logo,nav .btn{white-space:nowrap}.logo{font-size:1.35rem;margin-right:auto}nav a:not(.btn){color:#fff;text-decoration:none;font-weight:500;padding:10px 0}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--mark)}
-.sun{width:48px;height:48px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;cursor:pointer;display:grid;place-items:center}.sun:hover{background:#ffffff33}
-.lead{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:end;padding-top:clamp(36px,6vw,84px)}
-.lead p{font-size:clamp(1.125rem,1.6vw,1.3rem);color:#d5d3f3;margin-bottom:24px}
+<div class="lines-art" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path pathLength="1" d="M560-40c60 190 250 300 430 290 210-12 420-90 520-260"/><path pathLength="1" d="M330 560c-130-60-170-250-60-350s280-60 350 70 60 260-60 300-150 10-230-20z"/><path pathLength="1" d="M1480 470c-150-30-300 40-320 170s90 190 200 180 130-60 140-90"/><path pathLength="1" d="M-40 690c120-40 230 20 300 110s170 130 300 130"/></svg></div>
 
-.demo{position:relative;margin-top:calc(-1*clamp(76px,10vw,140px));background:var(--card);border-radius:20px;box-shadow:0 30px 70px -30px rgb(23 20 63/.55)}
-.clip{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-/* border beam: passes twice, then stops */
-.beam{position:absolute;inset:0;border-radius:20px;border:3px solid transparent;pointer-events:none;-webkit-mask:linear-gradient(#0000,#0000) padding-box,linear-gradient(#000,#000) border-box;mask:linear-gradient(#0000,#0000) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:source-in;mask-composite:intersect}
-.beam::before{content:"";position:absolute;width:170px;aspect-ratio:1;background:linear-gradient(to left,#ffdc4d,#5650ff,transparent);offset-path:rect(0 auto auto 0 round 170px);opacity:0;animation:beam 5s linear 2}
-@keyframes beam{0%{offset-distance:0%;opacity:1}100%{offset-distance:100%;opacity:1}}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 14px 12px 22px;border-bottom:1px solid var(--line)}
-.seg{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px}
-.seg button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 1rem "Instrument Sans",sans-serif;cursor:pointer}.seg button:hover{background:var(--card)}
-.wipe{--p:62%;position:relative}
-.wipe table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1rem}
-.wipe td{height:50px;padding:0 0 0 22px;border-bottom:1px solid var(--line);white-space:pre;overflow:hidden;font-variant-numeric:tabular-nums}.wipe tr:last-child td{border:0}
-.wipe .x{color:var(--bad);background:var(--badbg)}
-.clean{position:absolute;inset:0;background:var(--card);clip-path:inset(0 0 0 var(--p))}.clean td{background:var(--okbg);color:var(--ok)}
-.hand{position:absolute;inset-block:0;left:var(--p);width:4px;margin-left:-2px;background:var(--act);pointer-events:none}
-.hand svg{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:14px;background:var(--act)}
-.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.wipe input:focus-visible~.hand svg{outline:3px solid var(--link);outline-offset:3px}
-.note{color:var(--mute);margin-top:16px}
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-word" id="introWord"></div>
+<ol class="flow" data-flow="intro"><li><span class="node"><svg><use href="#i-sheet"/></svg></span>Messy file</li><li><span class="node"><svg><use href="#i-wand"/></svg></span>Clean up</li><li><span class="node"><svg><use href="#i-bug"/></svg></span>Double check</li><li><span class="node"><svg><use href="#i-mail"/></svg></span>Sent back</li></ol></div>
 
-.part{padding-top:clamp(80px,10vw,136px)}
-.top{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px)}.top p{color:var(--mute);font-size:1.125rem}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-/* tile with a pointer glow on its border */
-.tile{--mx:-300px;--my:-300px;--t:var(--card);--g:#5650ff;position:relative;border:2px solid transparent;border-radius:24px;overflow:hidden;background:linear-gradient(var(--t) 0 0) padding-box,radial-gradient(320px circle at var(--mx) var(--my),var(--g),var(--e,var(--line)) 100%) border-box}
-.txt{display:grid;gap:14px;justify-items:start;align-content:start;padding:clamp(22px,3vw,36px)}
-.txt p{color:var(--s,var(--mute))}.made{font-weight:600}
-.umbra{grid-column:1/-1;--t:#131214;--e:#35302a;--g:#e9bd66;--s:#c9c4bb;color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
-.umbra .txt{align-content:space-between;gap:28px}.umbra .txt>div{display:grid;gap:14px;justify-items:start}
-.umbra .made{color:#e9bd66}.umbra .btn{background:#e9bd66;color:#131214}.umbra .btn:hover{background:#f4d492}
-.umbra :focus-visible,.eco :focus-visible,.orbit :focus-visible{outline-color:#fff}
-.show{padding:clamp(18px,2.6vw,32px) 0 0;display:grid;gap:18px;align-content:end}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding-right:18px}
-.tabs button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#ffffff14;color:#fff;font:600 1rem "Instrument Sans",sans-serif;cursor:pointer}.tabs button:hover{background:#ffffff2b}.tabs button[aria-pressed=true]{background:#e9bd66;color:#131214}
-/* browser frame */
-.win{background:#2a282b;border-radius:14px 14px 0 0;overflow:hidden}
-.win>span{display:flex;gap:7px;padding:12px 14px}.win i{width:11px;height:11px;border-radius:50%;background:#ffffff40}
-.win img{width:100%;height:auto}
-.umbra .win{border-radius:14px 0 0 0}
-.clinic{grid-column:1/8;--t:#cde8f4;--e:#b3d8e8;--g:#b23350;--s:#33506e;color:#12355b}.clinic .btn{background:#b23350}.clinic .btn:hover{background:#942640}.clinic .win{background:#12355b}
-.eco{grid-column:1/8;--t:#0f2a1c;--e:#23503a;--g:#cdf08b;--s:#bdd3c4;color:#fff}.eco .win{background:#1d4630}
-.orbit{grid-column:8/13;grid-row:2/4;--t:#0a1730;--e:#1f3a63;--g:#7df5d8;--s:#b7c6e2;color:#fff;display:grid;grid-template-rows:auto 1fr}
-.orbit .made{color:#7df5d8}.eco .made{color:#cdf08b}
-.orbit img{width:calc(100% - clamp(44px,6vw,72px));height:0;min-height:100%;object-fit:cover;object-position:top;margin-inline:auto;border-radius:18px 18px 0 0}
-.clinic .win img,.eco .win img{aspect-ratio:16/9;object-fit:cover;object-position:top}
-.clinic .win,.eco .win{margin-left:clamp(22px,3vw,36px);border-radius:14px 0 0 0}
-.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(28px,5vw,72px);margin:36px 0 0;padding:0;list-style:none}.also li{display:grid;gap:6px;border-top:3px solid var(--ink);padding-top:16px}.also h3{font-size:1.35rem}.also p{color:var(--mute)}
+<header class="topbar"><a href="#" class="me"><span class="ava"><img src="img/chandler-sm.webp" width="160" height="160" alt=""></span><b>Chandler Noguera</b></a><button class="round" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="rail"><svg><use href="#i-menu"/></svg></button></header>
 
-.a{grid-column:1/6}.b{grid-column:6/13}.c{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
-.pic{padding:0 clamp(22px,3vw,36px) clamp(22px,3vw,36px)}.c .pic{padding-top:clamp(22px,3vw,36px)}
-.eq{display:grid;gap:18px}.eq div{display:grid;gap:8px}.eq span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.num{font-size:2.5rem}
-i.b0{display:block;height:18px;border-radius:5px;background:var(--ink)}.eq .r i{background:#e8574a}.eq .g i{background:var(--act)}
-.st{display:grid;gap:12px}.st div{display:grid;grid-template-columns:8.2em minmax(0,1fr) 7em;gap:12px;align-items:center}.st i{background:var(--act)}.st .l i{background:#e8574a}.st em{font-style:normal;font-weight:600}.st .l em{color:var(--bad)}
-figure{margin:0;display:grid;gap:18px}.shot{position:relative}.shot img{width:100%;height:auto;border-radius:10px}
-.pin{position:absolute;width:30px;height:30px;margin:-15px;border-radius:9px;background:#a3261b;color:#fff;font-weight:700;line-height:30px;text-align:center;box-shadow:0 0 0 3px #fff}
-ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+<div class="shell">
+<aside class="rail" id="rail">
+<div class="face"><img src="img/chandler.webp" width="900" height="1051" alt="Portrait of Chandler Noguera in a black suit and tie"></div>
+<p class="name">Chandler Noguera</p><p class="role">New freelancer, Philippines</p>
+<div class="social"><a class="round" href="https://github.com/chandlerszxc-cmd" aria-label="GitHub profile"><svg><use href="#i-git"/></svg></a><a class="round" href="mailto:noguera.chandler.espenilla@gmail.com?subject=Project%20for%20Chandler" aria-label="Email Chandler"><svg><use href="#i-mail"/></svg></a><button class="round" id="sun" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></svg></button></div>
+<nav aria-label="Main"><i class="pill" aria-hidden="true"></i>
+<a href="#"><svg><use href="#i-home"/></svg>Home</a><a href="#built"><svg><use href="#i-folder"/></svg>Projects</a><a href="#sheets"><svg><use href="#i-sheet"/></svg>Sheets and testing</a><a href="#prices"><svg><use href="#i-tag"/></svg>Services and prices</a><a href="#about"><svg><use href="#i-user"/></svg>About</a><a href="#contact"><svg><use href="#i-mail"/></svg>Contact</a></nav>
+</aside>
 
-.how{background:var(--night);color:#fff;margin-top:clamp(80px,10vw,136px);padding-block:clamp(72px,9vw,120px)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px clamp(36px,7vw,104px);align-items:start}
-.how p{color:#d5d3f3}.steps{list-style:none;padding:0;margin:32px 0 0;gap:26px;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 18px}.steps li::before{content:counter(s);grid-row:1/3;width:44px;height:44px;border-radius:12px;background:var(--mark);color:#17143f;font:700 1.35rem/44px "Bricolage Grotesque",sans-serif;text-align:center}.steps h3{font-size:1.4rem;padding-top:8px}
-.jobs{width:100%;border-collapse:collapse}.jobs th,.jobs td{padding:20px 0;border-bottom:1px solid #ffffff38;text-align:left;font-weight:400;vertical-align:top}.jobs b{display:block;font-size:1.2rem;font-weight:600}.jobs span{color:#d5d3f3}.jobs td{text-align:right;padding-left:20px}.jobs .num{font-size:1.9rem;color:var(--mark);white-space:nowrap}
-.end{padding-block:clamp(80px,10vw,140px);display:grid;gap:24px;justify-items:start}.end p{color:var(--mute);font-size:1.125rem}.mail{font:600 clamp(1.1rem,3vw,2rem)/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mute)}
+<main id="main">
+<!-- HOME -->
+<section class="view" id="home" data-title="Chandler Noguera portfolio">
+<div class="head"><div><h1 class="r" id="h1" tabindex="-1">Send me the messy version.</h1><p class="r">I clean up spreadsheets, build Google Sheets trackers, test websites for bugs and make simple websites.</p></div><a class="btn r" href="#contact"><svg><use href="#i-mail"/></svg>Contact me</a></div>
+<div class="tools r"><strong>Tools I have used</strong><div class="loop"><ul class="track" data-loop>
+<li><i style="--c:#0f8a4b">Sh</i>Google Sheets</li><li><i style="--c:#c2410c">H5</i>HTML</li><li><i style="--c:#1d5fd1">C3</i>CSS</li><li><i style="--c:#8a6500">JS</i>JavaScript</li><li><i style="--c:#5b57a6">PH</i>PHP</li><li><i style="--c:#0b6a86">SQ</i>MySQL</li><li><i style="--c:#2f6596">Py</i>Python</li><li><i style="--c:#b3321f">Ja</i>Java</li><li><i style="--c:#6b2fa0">VB</i>Visual Basic .NET</li><li><i style="--c:#24292f">Gh</i>GitHub</li></ul></div></div>
+<div class="tray r"><div class="bento">
+<a class="card who" href="#about"><span class="frame"><img src="img/chandler.webp" width="900" height="1051" alt="Chandler Noguera"><em><svg><use href="#i-check"/></svg></em></span><span class="hi">Hi, I’m</span><strong class="big">Chandler Noguera</strong><span class="mute">IT student and new freelancer. My samples are open for you to check.</span></a>
+<a class="card proj" href="#built"><span class="cap"><b><i class="chip"><svg><use href="#i-folder"/></svg></i>Projects</b><span class="mute">Websites and apps I built for school and practice.</span></span><span class="reel"><span class="track up" data-loop><span class="win"><img src="img/umbra-packages.webp" width="1280" height="800" alt=""></span><span class="win"><img src="img/clinic.webp" width="1280" height="800" alt=""></span><span class="win"><img src="img/eco.webp" width="1280" height="800" alt=""></span><span class="win"><img src="img/umbra-reports.webp" width="1280" height="800" alt=""></span></span></span></a>
+<a class="card chips" href="#sheets"><span class="cap"><b><i class="chip"><svg><use href="#i-sheet"/></svg></i>Sheets</b><span class="mute">Practice files you can open.</span></span><span class="rows"><span class="track left" data-loop><span>Order list, 68 rows</span><span>Stock tracker</span><span>Change log</span></span><span class="track right" data-loop><span>Reorder list</span><span>Monthly sales</span><span>Clean dates</span></span></span></a>
+<a class="card ring" href="#sheets"><span class="cap"><b><i class="chip"><svg><use href="#i-bug"/></svg></i>Testing</b><span class="mute">26 checks on a practice shop.</span></span><span class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="go" cx="60" cy="60" r="52" pathLength="100"/></svg><b data-count="13">13</b></span><span class="tagp">bugs written up</span></a>
+<a class="card offer" href="#prices"><span class="cap"><b><i class="chip"><svg><use href="#i-tag"/></svg></i>Services</b><span class="mute">What I do and where prices start.</span></span><span class="list"><span><svg><use href="#i-bug"/></svg>Website check<em>₱500</em></span><span><svg><use href="#i-globe"/></svg>One-page site<em>₱2,500</em></span><span><svg><use href="#i-wand"/></svg>List cleanup<em>Quote</em></span><span><svg><use href="#i-sheet"/></svg>Sheets tracker<em>Quote</em></span></span></a>
+<a class="card swap" href="#sheets"><span class="cap"><b><i class="chip"><svg><use href="#i-swap"/></svg></i>Before, after</b><span class="mute">Real fixes from my sample list.</span></span><span class="reel"><span class="track up" data-loop><span class="fixd"><s>September 14, 2026</s>2026-09-14</span><span class="fixd"><s>victor pereira</s>Victor Pereira</span><span class="fixd"><s>713.555.0103</s>713-555-0103</span><span class="fixd"><s>pend.</s>Pending</span><span class="fixd"><s>la</s>Los Angeles</span></span></span></a>
+</div></div>
+<ol class="stops"><li class="r"><a href="#built"><b>Websites and apps I have built</b><span>Tap a project to see its screens.</span></a></li><li class="r"><a href="#sheets"><b>Drag to clean a messy list</b><span>Sheets, trackers and a website test.</span></a></li><li class="r"><a href="#prices"><b>You know the price first</b><span>Website check from ₱500.</span></a></li><li class="r"><a href="#about"><b>Hi, I’m Chandler</b><span>IT student in the Philippines.</span></a></li><li class="r"><a href="#contact"><b>What should I fix first?</b><span>Email or chat, no call needed.</span></a></li></ol>
+</section>
 
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media(max-width:900px){nav a:not(.btn){display:none}.lead,.umbra,.two,.c{grid-template-columns:minmax(0,1fr)}.clinic,.eco,.orbit,.a,.b{grid-column:1/-1;grid-row:auto}.show{padding-left:clamp(18px,3vw,36px)}.orbit img{height:auto;min-height:0;aspect-ratio:4/5}.c .pic{padding-top:0}.umbra .txt{padding-bottom:0}}
-@media(max-width:640px){.logo{font-size:1.1rem}nav .btn{padding-inline:16px}.pin{width:22px;height:22px;margin:-11px;line-height:22px;font-size:.875rem;border-radius:7px;box-shadow:0 0 0 2px #fff}.wipe td:nth-child(2),.wipe td:nth-child(5){display:none}.wipe td{padding-left:12px;font-size:.875rem}.st div{grid-template-columns:6.6em minmax(0,1fr) 6.4em;gap:8px;font-size:.9375rem}.also{grid-template-columns:minmax(0,1fr)}.bar{padding-left:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam{display:none}}
-</style></head><body>
-<header class="hero"><div class="w">
-<nav aria-label="Main"><span class="logo">Chandler Noguera</span><a href="#built">Projects</a><a href="#sheets">Sheets and testing</a><a href="#prices">Prices</a><button class="sun" id="sun" type="button" aria-label="Dark mode" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button><a class="btn y" href="#contact">Contact me</a></nav>
-<div class="lead"><h1>Send me the messy version.</h1><div><p>I clean up spreadsheets, build Google Sheets trackers, test websites for bugs and make simple websites.</p><div class="row"><a class="btn y" href="#contact">Send a sample</a><a class="btn o" href="#built">See my projects</a></div></div></div>
-</div></header>
-<main>
-<div class="w"><div class="demo"><div class="clip"><div class="bar"><strong>Drag to clean this list</strong><span class="seg"><button id="mess" type="button">Messy</button><button id="tidy" type="button">Clean</button></span></div>
-<div class="wipe" id="wipe"><table id="raw" aria-label="Messy rows"></table><div class="clean"><table id="fix" aria-label="The same rows after cleaning"></table></div>
-<input id="pos" type="range" min="0" max="100" value="62" aria-label="Show more of the messy or the clean list"><div class="hand"><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 15l-7 7 7 7M27 15l7 7-7 7"/></svg></div></div></div><div class="beam" aria-hidden="true"></div></div>
-<p class="note">Rows from my first sample project. The names and contacts are made up.</p></div>
+<!-- PROJECTS -->
+<section class="view" id="built" data-title="Projects by Chandler Noguera">
+<div class="head"><div><h2 class="r" tabindex="-1">Websites and apps I have built</h2><p class="r">School and practice projects, not client work. The screens show made-up data. Pick a card to see it full size.</p></div></div>
+<div class="tray r"><div class="works">
+<button class="card w1" type="button" data-p="umbra"><span class="cap"><b><i class="chip"><svg><use href="#i-globe"/></svg></i>Umbra Lens</b><span class="mute">Booking website for a photography studio. Clients pick a package, book a date and send proof of payment.</span><span class="tagp">PHP and MySQL, school team project</span></span><span class="reel two"><span class="track up" data-loop><span class="win"><img src="img/umbra-packages.webp" width="1280" height="800" alt=""></span><span class="win"><img src="img/umbra-bookings.webp" width="1280" height="800" alt=""></span></span><span class="track down" data-loop><span class="win"><img src="img/umbra-reports.webp" width="1280" height="800" alt=""></span><span class="win"><img src="img/umbra-payments.webp" width="1280" height="800" alt=""></span></span></span></button>
+<button class="card w2" type="button" data-p="orbit"><span class="cap"><b><i class="chip"><svg><use href="#i-game"/></svg></i>Orbit Defender</b><span class="mute">A game inside my Windows study app.</span></span><span class="tall"><img src="img/orbit.webp" width="720" height="1094" loading="lazy" alt=""></span></button>
+<button class="card w3" type="button" data-p="clinic"><span class="cap"><b><i class="chip"><svg><use href="#i-globe"/></svg></i>Dental clinic site</b><span class="mute">Tap the tooth that hurts, see what to book.</span></span><span class="peek win"><img src="img/clinic.webp" width="1280" height="800" loading="lazy" alt=""></span></button>
+<button class="card w4" type="button" data-p="eco"><span class="cap"><b><i class="chip"><svg><use href="#i-folder"/></svg></i>EcoCollect</b><span class="mute">Waste collection system for a barangay.</span></span><span class="peek win"><img src="img/eco.webp" width="1280" height="800" loading="lazy" alt=""></span></button>
+<div class="card flat"><b>Study planner</b><span class="mute">A Python web app that lists class deadlines, sends reminders and makes practice quizzes.</span></div>
+<a class="card flat" href="https://github.com/chandlerszxc-cmd/faculty-ticketing-system"><b>Faculty helpdesk queue<svg><use href="#i-arrow"/></svg></b><span class="mute">A Java group project that serves support tickets in order. Opens the code on GitHub.</span></a>
+</div></div></section>
 
-<section class="part w" id="built"><div class="top"><h2>Websites and apps I have built</h2><p>I am an IT student and new to freelancing. These are school and practice projects, not client work, and the screens show made-up data.</p></div>
-<div class="grid">
-<article class="tile umbra"><div class="txt"><div><h3>Umbra Lens</h3><p class="made">Booking website for a photography studio</p><p>Clients pick a package, book a date and send proof of payment. The studio approves requests, blocks double bookings and reads its reports.</p><p>PHP and MySQL, school team project</p></div><a class="btn" href="https://umbra-lens.vercel.app/">Open the live site</a></div>
-<div class="show"><div class="tabs" role="group" aria-label="Umbra Lens screens"><button type="button" aria-pressed="true" data-s="packages" data-a="Three photography packages with prices and what each one includes">Packages</button><button type="button" aria-pressed="false" data-s="bookings" data-a="Booking list with status, payment and balance">Bookings</button><button type="button" aria-pressed="false" data-s="payments" data-a="Payment screenshots waiting to be checked">Payments</button><button type="button" aria-pressed="false" data-s="reports" data-a="Report with bookings by status and revenue">Reports</button></div>
-<div class="win"><span aria-hidden="true"><i></i><i></i><i></i></span><img id="scr" src="img/umbra-packages.webp" width="1280" height="800" alt="Three photography packages with prices and what each one includes"></div></div></article>
-<article class="tile clinic"><div class="txt"><h3>Dental clinic website</h3><p>A one-page site for a made-up clinic. Patients tap the tooth that hurts and see what to book and the cost.</p><a class="btn" href="sample-dental/">Try the clinic site</a></div><div class="win"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="img/clinic.webp" width="1280" height="800" loading="lazy" alt="Clinic home page with a tooth chart and prices"></div></article>
-<article class="tile orbit"><div class="txt"><h3>Orbit Defender</h3><p class="made">A game inside my Windows study app</p><p>Built in Visual Basic .NET with three difficulty levels, bosses and a saved top ten.</p></div><img src="img/orbit.webp" width="720" height="1094" loading="lazy" alt="Space game with a small ship firing at enemies"></article>
-<article class="tile eco"><div class="txt"><h3>EcoCollect</h3><p class="made">Waste collection system for a barangay</p><p>Records each pickup, gives households points for rewards and shows every street its next collection day. A school project in PHP and MySQL.</p></div><div class="win"><span aria-hidden="true"><i></i><i></i><i></i></span><img src="img/eco.webp" width="1280" height="800" loading="lazy" alt="Dashboard with waste collected, households and a weekly chart"></div></article>
-</div>
-<ul class="also"><li><h3>Study planner</h3><p>A Python web app that lists class deadlines, sends reminders and makes practice quizzes.</p></li><li><h3>Faculty helpdesk queue</h3><p>A Java group project that serves support tickets in order. <a href="https://github.com/chandlerszxc-cmd/faculty-ticketing-system">Read the code</a></p></li></ul></section>
+<!-- SHEETS AND TESTING -->
+<section class="view" id="sheets" data-title="Sheets and testing samples by Chandler Noguera">
+<div class="head"><div><h2 class="r" tabindex="-1">Which one sounds like you?</h2><p class="r">Practice projects you can open and check. The names and contacts are made up.</p></div></div>
+<div class="tray r"><div class="demo card still"><div class="bar"><strong>Drag to clean this list</strong><span class="seg"><button id="mess" type="button">Messy</button><button id="tidy" type="button">Clean</button></span></div>
+<div class="wipe" id="wipe"><table id="raw" aria-label="Messy rows"></table><div class="clean"><table id="fix" aria-label="The same rows after cleaning"></table></div><input id="pos" type="range" min="0" max="100" value="62" aria-label="Show more of the messy or the clean list"><div class="hand"><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 15l-7 7 7 7M27 15l7 7-7 7"/></svg></div></div></div>
+<div class="asks">
+<article class="card a"><h3>“My list is full of duplicates.”</h3><p class="mute">I remove repeats, fix names, dates and phone numbers, and log every change. Missing details are flagged for you, never guessed.</p><div class="eq"><div><span>Rows received<b class="num" data-count="68">68</b></span><i class="b0"></i></div><div class="red"><span>Duplicates removed<b class="num" data-count="8">8</b></span><i class="b0" style="width:11.8%"></i></div><div class="blue"><span>Clean orders<b class="num" data-count="60">60</b></span><i class="b0" style="width:88.2%"></i></div></div><a class="btn o" href="https://docs.google.com/spreadsheets/d/1Fd282_noSWYqBWqZAPT7S3KIAc4-jDH7X4H8Ig6azME/view">Open the cleaned list</a></article>
+<article class="card b"><h3>“I never know what is in stock.”</h3><p class="mute">Add one line per sale or delivery. Stock, monthly sales and the reorder list update by themselves.</p><div class="st" id="stock"></div><a class="btn o" href="https://docs.google.com/spreadsheets/d/1y91C1A9xRw91yzAwsairXlThHEdIfk5WlFhqJ6vx60U/view">Open the tracker</a></article>
+<article class="card c"><div><h3>“Something on my site is broken.”</h3><p class="mute">I click through your site like a customer and write down each problem with steps, a screenshot and how serious it is. On this practice shop, 26 checks turned up 13 bugs.</p><a class="btn o" href="https://docs.google.com/spreadsheets/d/1kXtnrBVkQ7iF88DWxQom6BHN9qwvpi2L7_VnWw4mVGY/view">Open the test report</a></div>
+<figure><div class="shot"><img src="cart-crop.jpg" width="964" height="196" loading="lazy" alt="Practice shop cart with two items. Both line totals show $00.00."><span class="pin" style="left:88.5%;top:35%">1</span><span class="pin" style="left:75%;top:63%">2</span></div><figcaption><ol><li>The remove button does nothing.</li><li>Three drills cost $00.00 instead of $357.72.</li></ol></figcaption></figure></article>
+</div></div></section>
 
-<section class="part w" id="sheets"><div class="top"><h2>Which one sounds like you?</h2><p>Practice projects you can open and check.</p></div>
-<div class="grid">
-<article class="tile a"><div class="txt"><h3>“My list is full of duplicates.”</h3><p>I remove repeats, fix names, dates and phone numbers, and log every change. Missing details are flagged for you, never guessed.</p><a class="btn o" href="https://docs.google.com/spreadsheets/d/1Fd282_noSWYqBWqZAPT7S3KIAc4-jDH7X4H8Ig6azME/view">Open the cleaned list</a></div>
-<div class="pic eq"><div><span>Rows received<b class="num">68</b></span><i class="b0"></i></div><div class="r"><span>Duplicates removed<b class="num">8</b></span><i class="b0" style="width:11.8%"></i></div><div class="g"><span>Clean orders<b class="num">60</b></span><i class="b0" style="width:88.2%"></i></div></div></article>
-<article class="tile b"><div class="txt"><h3>“I never know what is in stock.”</h3><p>Add one line per sale or delivery. Stock, monthly sales and the reorder list update by themselves.</p><a class="btn o" href="https://docs.google.com/spreadsheets/d/1y91C1A9xRw91yzAwsairXlThHEdIfk5WlFhqJ6vx60U/view">Open the tracker</a></div><div class="pic st" id="stock"></div></article>
-<article class="tile c"><div class="txt"><h3>“Something on my site is broken.”</h3><p>I click through your site like a customer and write down each problem with steps, a screenshot and how serious it is. On this practice shop, 26 checks turned up 13 bugs.</p><a class="btn o" href="https://docs.google.com/spreadsheets/d/1kXtnrBVkQ7iF88DWxQom6BHN9qwvpi2L7_VnWw4mVGY/view">Open the test report</a></div>
-<figure class="pic"><div class="shot"><img src="cart-crop.jpg" width="964" height="196" loading="lazy" alt="Practice shop cart with two items. Both line totals show $00.00."><span class="pin" style="left:88.5%;top:35%">1</span><span class="pin" style="left:75%;top:63%">2</span></div><figcaption><ol><li>The remove button does nothing.</li><li>Three drills cost $00.00 instead of $357.72.</li></ol></figcaption></figure></article>
-</div></section>
+<!-- SERVICES -->
+<section class="view" id="prices" data-title="Services and prices of Chandler Noguera">
+<div class="head"><div><h2 class="r" tabindex="-1">You know the price before I start</h2><p class="r">What I do, how it works and what you get.</p></div><a class="btn r" href="#contact"><svg><use href="#i-mail"/></svg>Send a sample</a></div>
+<div class="tray r"><div class="card method"><ol class="flow" data-flow="loop"><li><span class="node"><svg><use href="#i-sheet"/></svg></span><b>Send a sample</b><span class="mute">A few rows or a page link. Take out anything private first.</span></li><li><span class="node"><svg><use href="#i-tag"/></svg></span><b>Get a plan</b><span class="mute">I reply with what I would do, the price and the finish date.</span></li><li><span class="node"><svg><use href="#i-wand"/></svg></span><b>I do the work</b><span class="mute">Your original stays untouched. I work on a copy.</span></li><li><span class="node"><svg><use href="#i-check"/></svg></span><b>Check the result</b><span class="mute">You get a list of every change or bug.</span></li></ol></div>
+<ul class="card jobs">
+<li><i class="chip"><svg><use href="#i-bug"/></svg></i><b>Website check</b><span class="mute">Up to 5 pages, with a list of problems and the steps to see them</span><em>₱500</em></li>
+<li><i class="chip"><svg><use href="#i-globe"/></svg></i><b>One-page website</b><span class="mute">Works on phones, with map and contact buttons. A .com name is extra.</span><em>₱2,500</em></li>
+<li><i class="chip"><svg><use href="#i-wand"/></svg></i><b>Spreadsheet cleanup</b><span class="mute">Depends on the number of rows and how messy they are</span><small>Price after I see a sample</small></li>
+<li><i class="chip"><svg><use href="#i-sheet"/></svg></i><b>Google Sheets tracker</b><span class="mute">Stock, sales or bookings, with totals that update by themselves</span><small>Price after I see a sample</small></li></ul></div></section>
 
-<section class="how" id="prices"><div class="w two"><div><h2>You know the price before I start</h2><ol class="steps"><li><h3>Send a sample</h3><p>A few rows or a page link. Take out anything private first.</p></li><li><h3>Get a plan</h3><p>I reply with what I would do, the price and the finish date.</p></li><li><h3>Check the work</h3><p>Your original stays untouched, and you get a list of every change or bug.</p></li></ol></div>
-<table class="jobs"><tbody><tr><th scope="row"><b>Website check</b><span>Up to 5 pages, with a list of problems and steps</span></th><td><span class="num">₱500</span></td></tr><tr><th scope="row"><b>One-page website</b><span>Works on phones, with map and contact buttons. A .com name is extra.</span></th><td><span class="num">₱2,500</span></td></tr><tr><th scope="row"><b>Spreadsheet cleanup or tracker</b><span>Depends on the number of rows and how messy they are</span></th><td><span>Price after I see a sample</span></td></tr></tbody></table></div></section>
-<section class="end w" id="contact"><h2>What should I fix first?</h2><p>Based in the Philippines, available 20 to 30 hours a week. Email or chat is enough, no call needed.</p><span class="mail">noguera.chandler.espenilla@gmail.com</span><div class="row"><a class="btn" href="mailto:noguera.chandler.espenilla@gmail.com?subject=Project%20for%20Chandler">Email Chandler</a><button class="btn o" id="copy" type="button">Copy email address</button></div></section>
-</main>
-<footer><div class="w">Some interface effects are adapted from <a href="https://github.com/magicuidesign/magicui">Magic UI</a> (<a href="magicui-license.txt">MIT License</a>).</div></footer>
-<script>{
-const $=i=>document.getElementById(i);
-const raw=[['Daniel   Clark','212-555-0101','New York','September 14, 2026','Paid'],['Priya   Bennett','2135550102','la','2026-09-03','PAID'],['Lucas   Miller','713.555.0103','Los Angeles','27-Aug-2026','Pending'],['Owen Cruz','+1 212 555 0107','houston','7/11/2026','pend.'],['victor pereira','312.555.0109','New York','October 18, 2026','PAID']];
-const fix=[['Daniel Clark','212-555-0101','New York','2026-09-14','Paid'],['Priya Bennett','213-555-0102','Los Angeles','2026-09-03','Paid'],['Lucas Miller','713-555-0103','Los Angeles','2026-08-27','Pending'],['Owen Cruz','212-555-0107','Houston','2026-07-11','Pending'],['Victor Pereira','312-555-0109','New York','2026-10-18','Paid']];
-$('raw').innerHTML=raw.map((r,i)=>'<tr>'+r.map((c,j)=>`<td${c!==fix[i][j]?' class="x"':''}>${c}</td>`).join('')+'</tr>').join('');
-$('fix').innerHTML=fix.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
-const pos=$('pos'),set=v=>{pos.value=v;$('wipe').style.setProperty('--p',v+'%')};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let run=0;
-const go=to=>{cancelAnimationFrame(run);if(calm)return set(to);const from=+pos.value,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/700)),e=1-(1-k)**3;set(from+(to-from)*e);if(k<1)run=requestAnimationFrame(f)};run=requestAnimationFrame(f)};
-pos.step='any';pos.addEventListener('input',()=>{cancelAnimationFrame(run);set(pos.value)});
-pos.addEventListener('keydown',e=>{const d={ArrowLeft:-10,ArrowDown:-10,ArrowRight:10,ArrowUp:10}[e.key];if(d){e.preventDefault();go(Math.min(100,Math.max(0,+pos.value+d)))}});
-$('mess').onclick=()=>go(100);$('tidy').onclick=()=>go(0);
-const s=[['House Blend',62],['Dark Roast',47],['Decaf',39],['Paper Filters',23],['Black Tea',10,1],['Ceramic Mug',8,1],['Green Tea',2,1]];
-$('stock').innerHTML='<strong>Stock on hand, 7 of 10 products</strong>'+s.map(([n,v,l])=>`<div class="${l?'l':''}"><span>${n}</span><i class="b0" style="width:${v/62*100}%"></i><em>${v}${l?', reorder':''}</em></div>`).join('');
-document.querySelectorAll('.tile').forEach(t=>{t.onpointermove=e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')};t.onpointerleave=()=>{t.style.setProperty('--mx','-300px');t.style.setProperty('--my','-300px')}});
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('scr').src=`img/umbra-${b.dataset.s}.webp`;$('scr').alt=b.dataset.a});
-const root=document.documentElement,sun=$('sun'),paint=t=>{root.dataset.theme=t;sun.setAttribute('aria-pressed',t==='dark')};
-let saved;try{saved=localStorage.theme}catch{}paint(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-sun.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark',done=()=>{paint(t);try{localStorage.theme=t}catch{}};
-if(calm||!document.startViewTransition)return done();
-const r=sun.getBoundingClientRect(),x=(r.left+r.width/2)/innerWidth*100,y=(r.top+r.height/2)/innerHeight*100;
-document.startViewTransition(done).ready.then(()=>root.animate({clipPath:[`circle(0% at ${x}% ${y}%)`,`circle(150% at ${x}% ${y}%)`]},{duration:550,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})};
-$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('noguera.chandler.espenilla@gmail.com');b.textContent='Email address copied'}catch{b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent='Copy email address',2500)};
-}</script></body></html>
+<!-- ABOUT -->
+<section class="view" id="about" data-title="About Chandler Noguera">
+<div class="head"><div><h2 class="r" tabindex="-1">Hi, I’m Chandler.</h2><p class="r">I am an IT student in the Philippines, and I am starting out as a freelancer.</p></div></div>
+<div class="tray r bio"><div><p class="lead">I am new, so I show my work instead of asking you to trust a list of claims. <span>Open my samples, check them, then send me something small.</span></p>
+<ul class="can"><li><b>Spreadsheets</b><span class="mute">Cleanup, trackers and formulas in Google Sheets</span></li><li><b>Website testing</b><span class="mute">Bug reports with steps and screenshots</span></li><li><b>Simple websites</b><span class="mute">HTML, CSS and JavaScript</span></li><li><b>School projects</b><span class="mute">PHP, MySQL, Python, Java and Visual Basic .NET</span></li></ul>
+<ul class="facts"><li><b>20 to 30 hours a week</b><span class="mute">Time I have for projects</span></li><li><b>Email or chat</b><span class="mute">No call needed</span></li></ul></div>
+<img src="img/chandler.webp" width="900" height="1051" loading="lazy" alt="Chandler Noguera in a black suit and tie"></div></section>
+
+<!-- CONTACT -->
+<section class="view" id="contact" data-title="Contact Chandler Noguera">
+<div class="head"><div><h2 class="r" tabindex="-1">What should I fix first?</h2><p class="r">Based in the Philippines. Email or chat is enough, no call needed.</p></div></div>
+<div class="tray r talk"><form class="card" id="form"><h3>Write your email here</h3><fieldset><legend>What do you need?</legend><label><input type="radio" name="need" value="Spreadsheet cleanup" checked><span>Spreadsheet cleanup</span></label><label><input type="radio" name="need" value="Google Sheets tracker"><span>Sheets tracker</span></label><label><input type="radio" name="need" value="Website check"><span>Website check</span></label><label><input type="radio" name="need" value="One-page website"><span>One-page website</span></label></fieldset><label class="msg" for="msg">Tell me about it</label><textarea id="msg" rows="5" required placeholder="I have a customer list with about 400 rows and many repeats."></textarea><button class="btn" type="submit">Open in my email app<svg class="fly"><use href="#i-plane"/></svg></button><p class="mute" id="said" role="status">Your email app opens with this message. Nothing is sent until you press send there.</p></form>
+<div><div class="card direct"><h3>Or email me directly</h3><span class="mail">noguera.chandler.espenilla@gmail.com</span><button class="btn o" id="copy" type="button">Copy email address</button></div>
+<div class="card faq"><h3>Common questions</h3><details><summary>How much does it cost?</summary><p class="mute">A website check is ₱500 and a one-page website is ₱2,500. For spreadsheets, I give a price after I see a sample.</p></details><details><summary>Do we need a video call?</summary><p class="mute">No. We can do everything by email or chat.</p></details><details><summary>Have you had clients before?</summary><p class="mute">Not yet. I am new to freelancing, so the projects here are school and practice work.</p></details><details><summary>Is my file safe?</summary><p class="mute">Take out private details before you send a sample. I work on a copy, and your original stays as it is.</p></details></div></div></div></section>
+</main></div>
+<footer>Some interface effects are adapted from <a href="https://github.com/magicuidesign/magicui">Magic UI</a> (<a href="magicui-license.txt">MIT License</a>).</footer>
+
+<a class="bubble" href="#contact" aria-label="Ask Chandler a question"><span>Got a messy file?</span><i><svg><use href="#i-mail"/></svg></i></a>
+<button class="round access" id="access" type="button" aria-label="Reading options" aria-expanded="false" aria-controls="opts"><svg><use href="#i-read"/></svg></button>
+<div class="opts card" id="opts" role="group" aria-label="Reading options" hidden><b>Reading options</b><div class="seg" role="group" aria-label="Text size"><button type="button" data-size="0">A</button><button type="button" data-size="1" aria-label="Larger text">A+</button><button type="button" data-size="2" aria-label="Largest text">A++</button></div><label><input type="checkbox" data-opt="contrast">High contrast</label><label><input type="checkbox" data-opt="calm">Reduce motion</label><label><input type="checkbox" data-opt="lines">Underline links</label><button class="btn o" id="reset" type="button">Reset</button></div>
+
+<dialog id="show" aria-labelledby="showT"><button class="round" id="shut" type="button" aria-label="Close"><svg><use href="#i-x"/></svg></button><div class="slides" id="slides" tabindex="0" aria-label="Project screens"></div>
+<div class="under"><div><h3 id="showT"></h3><p id="showD"></p></div><div class="acts"><button class="round" id="prev" type="button" aria-label="Previous screen"><svg><use href="#i-prev"/></svg></button><button class="round" id="next" type="button" aria-label="Next screen"><svg><use href="#i-next"/></svg></button><a class="btn y" id="showL"></a></div></div></dialog>
+<script src="app.js"></script></body></html>
