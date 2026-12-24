@@ -12,26 +12,38 @@
 <!-- END -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f6b9c6'/><path d='M4 12h24M16 12v16' stroke='%23a5164c' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <p class="sample" id="sample" hidden>Sample project by Chandler Noguera. This shop, its menu and its address are made up.</p>
-<header class="wrap top"><span class="name" data-shop="name"></span><span class="status" id="status"></span></header>
+<header class="wrap top" data-page><span class="name" data-shop="name"></span><span class="status" id="status"></span></header>
+
+<div class="wrap hero" data-page>
+  <div class="say">
+    <h1 data-shop="headline"></h1>
+    <p data-shop="intro"></p>
+    <a class="cta" href="#menuTop">See the menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="open"><div class="flap" aria-hidden="true"><span data-shop="name"></span></div><ul class="tray" id="heroTray"></ul></div>
+</div>
+<ol class="wrap how" data-page>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM4 9l2.5-5h11L20 9M12 12.5v4M10 14.5h4"/></svg><span><b>Pick what you like</b>The total updates as you add.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3.5V7M15 3.5V7M9.5 15l2 2 3.5-3.5"/></svg><span><b>Choose the date</b>Pickup or delivery.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4 3.5 11l6.5 2.5L12.5 20zM10 13.5 20.5 4"/></svg><span><b>Send it in Messenger</b>The shop replies to confirm.</span></li>
+</ol>
+
 <main class="wrap page">
-<div class="left">
-  <h1 data-shop="headline"></h1>
-  <p class="intro" data-shop="intro"></p>
+<div class="left" id="menuTop" data-page>
   <nav id="cats" aria-label="Menu sections"></nav>
   <p class="notice" id="notice" role="status" hidden></p>
-  <div id="menu"><p class="wait">Loading the menu</p></div>
+  <div id="menu"><div class="items" role="status" aria-label="Loading the menu"><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i></div></div>
 </div>
 
 <aside id="box" aria-labelledby="boxT" tabindex="-1">
-  <div class="lid"><span data-shop="name"></span></div>
-  <div class="trayb"><ul id="pieces" aria-hidden="true"></ul><p id="empty">Tap Add on anything you like and it goes in the box.</p></div>
+  <div class="boxhead"><h2 id="boxT">Your order</h2><button class="x" type="button" id="hide" aria-label="Close your order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="trayb" id="trayb"><ul id="pieces" aria-hidden="true"></ul><p id="empty">Your box is empty. Tap Add on anything you like.</p></div>
   <form id="order" novalidate>
-    <h2 id="boxT">Your order</h2>
     <ul id="lines"></ul>
     <p class="total"><span>Total</span><output id="total" aria-live="polite">₱0</output></p>
     <div id="details">
@@ -50,14 +62,16 @@
 </aside>
 </main>
 
-<footer><div class="wrap foot">
+<footer data-page><div class="wrap foot">
   <div><h2>Open hours</h2><table><tbody id="hours"></tbody></table></div>
   <div><h2>Where to pick up</h2><p data-shop="address"></p><p><a id="map" target="_blank" rel="noopener" hidden>Open in Google Maps</a></p><h2>Delivery</h2><p data-shop="delivery"></p></div>
 </div></footer>
 
-<a class="bar" id="bar" href="#box" hidden><span id="barN"></span><b>See your order</b><span id="barT"></span></a>
+<div id="shade" hidden></div>
+<button class="bar" type="button" id="bar" hidden><span id="barN"></span><b>See your order</b><span id="barT"></span></button>
 
 <dialog id="done" aria-labelledby="doneT">
+  <svg class="tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 25l6.5 6.5L34 18"/></svg>
   <h2 id="doneT">Paste this in the chat</h2>
   <p id="doneP"></p>
   <textarea id="msg" readonly aria-label="Your order message" rows="10"></textarea>
